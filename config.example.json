@@ -1,0 +1,8 @@
+{
+    "APP_ID": "YOUR_APP_ID_HERE",
+    "TOKEN_MAP": {
+        "room_1": "YOUR_TOKEN_HERE_FOR_ROOM_1",
+        "room_2": "YOUR_TOKEN_HERE_FOR_ROOM_2",
+        "room_3": "YOUR_TOKEN_HERE_FOR_ROOM_3"
+    }
+}
