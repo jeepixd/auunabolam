@@ -86,6 +86,7 @@ let leaveAndRemoveLocalStream = async () => {
     await client.leave();
     document.getElementById('stream-controls').style.display = 'none';
     document.getElementById('video-streams').innerHTML = '';
+    window.location.href = 'index.html';
 };
 
 let toggleMic = async (e) => {
@@ -95,10 +96,12 @@ let toggleMic = async (e) => {
         await localTracks[0].setMuted(false);
         btn.innerHTML = '<i class="fas fa-microphone"></i>';
         btn.style.backgroundColor = 'cadetblue';
+        btn.setAttribute('aria-label', 'Mute Microphone');
     } else {
         await localTracks[0].setMuted(true);
         btn.innerHTML = '<i class="fas fa-microphone-slash"></i>';
         btn.style.backgroundColor = '#EE4B2B';
+        btn.setAttribute('aria-label', 'Unmute Microphone');
     }
 };
 
@@ -109,10 +112,12 @@ let toggleCamera = async (e) => {
         await localTracks[1].setMuted(false);
         btn.innerHTML = '<i class="fas fa-video"></i>';
         btn.style.backgroundColor = 'cadetblue';
+        btn.setAttribute('aria-label', 'Turn off Camera');
     } else {
         await localTracks[1].setMuted(true);
         btn.innerHTML = '<i class="fas fa-video-slash"></i>';
         btn.style.backgroundColor = '#EE4B2B';
+        btn.setAttribute('aria-label', 'Turn on Camera');
     }
 };
 
