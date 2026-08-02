@@ -1,0 +1,3 @@
+## 2024-08-02 - Icon-only buttons accessibility and form labels
+**Learning:** This app relies on font-awesome icons for key stream controls (mic, camera, leave) without text labels. Additionally, the main entry dropdown relies entirely on placeholder text without an associated form label. These elements were entirely unreadable to screen readers.
+**Action:** Always verify that icon-only buttons (`<button><i class="..."></i></button>`) have `aria-label`s. Ensure all `<select>` inputs have associated `<label>`s or an `aria-label` describing their purpose if a visual label is omitted by design.
