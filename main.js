@@ -24,7 +24,7 @@ document.getElementById('room-name-display').innerText = `Room: ${CHANNEL}`;
 
 const client = AgoraRTC.createClient({ mode: 'rtc', codec: 'vp8' });
 
-let localTracks = [];
+window.window.localTracks = []; let window.localTracks = window.localTracks;
 let remoteUsers = {};
 
 let joinAndDisplayLocalStream = async () => {
@@ -32,7 +32,7 @@ let joinAndDisplayLocalStream = async () => {
     client.on('user-left', handleUserLeft);
 
     let UID = await client.join(APP_ID, CHANNEL, TOKEN, null);
-    localTracks = await AgoraRTC.createMicrophoneAndCameraTracks();
+    window.localTracks = await AgoraRTC.createMicrophoneAndCameraTracks();
 
     let player = `
         <div class="video-container" id="user-container-${UID}">
@@ -40,9 +40,9 @@ let joinAndDisplayLocalStream = async () => {
         </div>
     `;
     document.getElementById('video-streams').insertAdjacentHTML('beforeend', player);
-    localTracks[1].play(`user-${UID}`);
+    window.localTracks[1].play(`user-${UID}`);
 
-    await client.publish([localTracks[0], localTracks[1]]);
+    await client.publish([window.localTracks[0], window.localTracks[1]]);
 };
 
 let joinStream = async () => {
@@ -78,41 +78,50 @@ let handleUserLeft = (user) => {
 };
 
 let leaveAndRemoveLocalStream = async () => {
-    for (let i = 0; i < localTracks.length; i++) {
-        localTracks[i].stop();
-        localTracks[i].close();
+    for (let i = 0; i < window.localTracks.length; i++) {
+        window.localTracks[i].stop();
+        window.localTracks[i].close();
     }
 
     await client.leave();
     document.getElementById('stream-controls').style.display = 'none';
     document.getElementById('video-streams').innerHTML = '';
+    window.location.href = 'index.html';
 };
 
 let toggleMic = async (e) => {
     let btn = e.currentTarget;
 
-    if (localTracks[0].muted) {
-        await localTracks[0].setMuted(false);
+    if (window.localTracks[0].muted) {
+        await window.localTracks[0].setMuted(false);
         btn.innerHTML = '<i class="fas fa-microphone"></i>';
         btn.style.backgroundColor = 'cadetblue';
+        btn.setAttribute('aria-label', 'Mute microphone');
+        btn.setAttribute('title', 'Mute microphone');
     } else {
-        await localTracks[0].setMuted(true);
+        await window.localTracks[0].setMuted(true);
         btn.innerHTML = '<i class="fas fa-microphone-slash"></i>';
         btn.style.backgroundColor = '#EE4B2B';
+        btn.setAttribute('aria-label', 'Unmute microphone');
+        btn.setAttribute('title', 'Unmute microphone');
     }
 };
 
 let toggleCamera = async (e) => {
     let btn = e.currentTarget;
 
-    if (localTracks[1].muted) {
-        await localTracks[1].setMuted(false);
+    if (window.localTracks[1].muted) {
+        await window.localTracks[1].setMuted(false);
         btn.innerHTML = '<i class="fas fa-video"></i>';
         btn.style.backgroundColor = 'cadetblue';
+        btn.setAttribute('aria-label', 'Turn off camera');
+        btn.setAttribute('title', 'Turn off camera');
     } else {
-        await localTracks[1].setMuted(true);
+        await window.localTracks[1].setMuted(true);
         btn.innerHTML = '<i class="fas fa-video-slash"></i>';
         btn.style.backgroundColor = '#EE4B2B';
+        btn.setAttribute('aria-label', 'Turn on camera');
+        btn.setAttribute('title', 'Turn on camera');
     }
 };
 

@@ -1,0 +1,3 @@
+## 2024-03-21 - Maintaining Dynamic Accessibility on Icon-Only Buttons
+**Learning:** In a vanilla JavaScript environment, setting static ARIA labels in HTML is insufficient for interactive toggle buttons (like mic/camera). When the button's visual state changes (e.g., from unmuted to muted), the `aria-label` and `title` must be explicitly updated in JavaScript to match the new action to provide accurate context to screen reader users.
+**Action:** When implementing toggle functionality for icon-only buttons in vanilla JS, always ensure the event handler dynamically updates the `aria-label` and `title` attributes alongside the visual icon change.
