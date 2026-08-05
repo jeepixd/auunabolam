@@ -1,0 +1,3 @@
+## 2024-05-24 - Missing Accessible Names on Forms and Icon Buttons
+**Learning:** Found a pattern where interactive elements (like the `<select>` room picker and stream control `<button>`s) lack visible labels and explicitly defined accessible names (e.g., `aria-label`). Title attributes alone are often insufficient for screen readers.
+**Action:** Always ensure that form inputs without `<label>` elements and icon-only buttons include `aria-label` attributes to guarantee they are correctly announced to assistive technologies.
