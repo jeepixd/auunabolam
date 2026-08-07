@@ -95,10 +95,12 @@ let toggleMic = async (e) => {
         await localTracks[0].setMuted(false);
         btn.innerHTML = '<i class="fas fa-microphone"></i>';
         btn.style.backgroundColor = 'cadetblue';
+        btn.setAttribute('aria-label', 'Mute microphone');
     } else {
         await localTracks[0].setMuted(true);
         btn.innerHTML = '<i class="fas fa-microphone-slash"></i>';
         btn.style.backgroundColor = '#EE4B2B';
+        btn.setAttribute('aria-label', 'Unmute microphone');
     }
 };
 
@@ -109,10 +111,12 @@ let toggleCamera = async (e) => {
         await localTracks[1].setMuted(false);
         btn.innerHTML = '<i class="fas fa-video"></i>';
         btn.style.backgroundColor = 'cadetblue';
+        btn.setAttribute('aria-label', 'Turn off camera');
     } else {
         await localTracks[1].setMuted(true);
         btn.innerHTML = '<i class="fas fa-video-slash"></i>';
         btn.style.backgroundColor = '#EE4B2B';
+        btn.setAttribute('aria-label', 'Turn on camera');
     }
 };
 
