@@ -1,0 +1,3 @@
+## 2024-08-11 - [ARIA Labels for Icon-Only Buttons]
+**Learning:** This app heavily relies on icon-only buttons for critical functionality (e.g. Leave, Toggle Mic, Toggle Camera in the video stream UI). Without explicit ARIA labels, screen readers announce these buttons inconsistently or poorly.
+**Action:** Always add `aria-label` attributes describing the button's action for any button lacking a visible text label. Additionally, nested interactive elements (like a button inside an anchor tag) cause double-focus issues for screen readers; manage focus using `tabindex="-1"` on the inner element when appropriate.
