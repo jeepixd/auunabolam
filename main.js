@@ -1,24 +1,11 @@
 const APP_ID = "80e64c4b918644f7a2c3e41d2d556b27";
 
-// Replace these with actual valid tokens from Agora dashboard
-const TOKEN_MAP = {
-    room_1: "007eJxTYBD9Jb7zDlP8y5nmus6KLxO3crmG6WttXfWrsH2K9yevGFYFBguDVDOTZJMkS0MLMxOTNPNEo2TjVBPDFKMUU1OzJCPzPr2ujIZARobJtpeYGBkgEMRnYyjKz8+NN2RgAAD+Bh4j",
-    room_2: "007eJxTYFg3M/XYv8XTlpn7pR7ideM+aLk7YM+/2DbdcsFJLyYqRF1UYLAwSDUzSTZJsjS0MDMxSTNPNEo2TjUxTDFKMTU1SzIyX6HXldEQyMhw+dw8RkYGCATx2RiK8vNz440YGAC2ACCw",
-    room_3: "007eJxTYGgTP3Ok+e18xdRbWfv2z/nn6jtf1KtOMV/p7mLWU1w33a8rMFgYpJqZJJskWRpamJmYpJknGiUbp5oYphilmJqaJRmZ79XrymgIZGQwFxJkZmSAQBCfjaEoPz833piBAQCXYh8K"
-};
-
 function getRoomFromURL() {
     const params = new URLSearchParams(window.location.search);
     return params.get('room')?.toLowerCase() || 'main';
 }
 
 const CHANNEL = getRoomFromURL();
-const TOKEN = TOKEN_MAP[CHANNEL];
-
-if (!TOKEN) {
-    alert(`No token found for room: ${CHANNEL}`);
-    throw new Error(`Missing token for room "${CHANNEL}"`);
-}
 
 document.getElementById('room-name-display').innerText = `Room: ${CHANNEL}`;
 
@@ -31,7 +18,20 @@ let joinAndDisplayLocalStream = async () => {
     client.on('user-published', handleUserJoined);
     client.on('user-left', handleUserLeft);
 
-    let UID = await client.join(APP_ID, CHANNEL, TOKEN, null);
+    let token = null;
+    try {
+        const response = await fetch(`/api/token?channel=${CHANNEL}`);
+        if (response.ok) {
+            const data = await response.json();
+            token = data.token;
+        } else {
+            console.warn('Failed to fetch token, status:', response.status);
+        }
+    } catch (error) {
+        console.error('Failed to fetch token, falling back to null', error);
+    }
+
+    let UID = await client.join(APP_ID, CHANNEL, token, null);
     localTracks = await AgoraRTC.createMicrophoneAndCameraTracks();
 
     let player = `
