@@ -1,11 +1,5 @@
-const APP_ID = "80e64c4b918644f7a2c3e41d2d556b27";
-
-// Replace these with actual valid tokens from Agora dashboard
-const TOKEN_MAP = {
-    room_1: "007eJxTYBD9Jb7zDlP8y5nmus6KLxO3crmG6WttXfWrsH2K9yevGFYFBguDVDOTZJMkS0MLMxOTNPNEo2TjVBPDFKMUU1OzJCPzPr2ujIZARobJtpeYGBkgEMRnYyjKz8+NN2RgAAD+Bh4j",
-    room_2: "007eJxTYFg3M/XYv8XTlpn7pR7ideM+aLk7YM+/2DbdcsFJLyYqRF1UYLAwSDUzSTZJsjS0MDMxSTNPNEo2TjUxTDFKMTU1SzIyX6HXldEQyMhw+dw8RkYGCATx2RiK8vNz440YGAC2ACCw",
-    room_3: "007eJxTYGgTP3Ok+e18xdRbWfv2z/nn6jtf1KtOMV/p7mLWU1w33a8rMFgYpJqZJJskWRpamJmYpJknGiUbp5oYphilmJqaJRmZ79XrymgIZGQwFxJkZmSAQBCfjaEoPz833piBAQCXYh8K"
-};
+let APP_ID = null;
+let TOKEN = null;
 
 function getRoomFromURL() {
     const params = new URLSearchParams(window.location.search);
@@ -13,11 +7,25 @@ function getRoomFromURL() {
 }
 
 const CHANNEL = getRoomFromURL();
-const TOKEN = TOKEN_MAP[CHANNEL];
 
-if (!TOKEN) {
-    alert(`No token found for room: ${CHANNEL}`);
-    throw new Error(`Missing token for room "${CHANNEL}"`);
+async function fetchConfig() {
+    try {
+        const response = await fetch(`/api/config?channel=${encodeURIComponent(CHANNEL)}`);
+        if (!response.ok) {
+            throw new Error(`Failed to fetch config: ${response.status} ${response.statusText}`);
+        }
+        const config = await response.json();
+        APP_ID = config.appId;
+        TOKEN = config.token;
+
+        if (!APP_ID || !TOKEN) {
+            throw new Error('Invalid configuration received from server');
+        }
+    } catch (error) {
+        console.error('Configuration Error:', error);
+        alert(`Failed to load secure configuration for room: ${CHANNEL}. See console for details.`);
+        throw error;
+    }
 }
 
 document.getElementById('room-name-display').innerText = `Room: ${CHANNEL}`;
@@ -46,6 +54,7 @@ let joinAndDisplayLocalStream = async () => {
 };
 
 let joinStream = async () => {
+    await fetchConfig();
     await joinAndDisplayLocalStream();
     document.getElementById('stream-controls').style.display = 'flex';
 };
