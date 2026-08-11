@@ -1,0 +1,3 @@
+## 2026-08-11 - Icon-Only Button State Accessibility
+**Learning:** Icon-only buttons handling toggle states (like mic/camera) need dynamic `aria-pressed` attributes to communicate current state to screen readers, as the visual change (e.g., color or icon swap) is not perceivable by assistive technologies. Additionally, wrapping interactive elements inside anchors (a common HTML anti-pattern for styling) causes a double-tab issue unless the wrapper is given `tabindex="-1"`.
+**Action:** When adding `aria-label` to icon-only buttons, check if they are toggles. If yes, add `aria-pressed` and wire it to JS state. Ensure nested interactive elements don't create redundant tab stops by managing `tabindex`.
