@@ -1,0 +1,3 @@
+## 2026-08-12 - Dynamic ARIA Labels on Stateful Icon Buttons
+**Learning:** In vanilla web applications, icon-only buttons that toggle state (like mic or camera controls) pose an accessibility challenge if their `aria-label` and `title` attributes aren't dynamically updated alongside their visual state. Screen readers may misreport the current actionable state.
+**Action:** When creating stateful toggles in JavaScript, always use `setAttribute` to update both `aria-label` and `title` to match the exact intended action for the new state (e.g., switching from "Mute Microphone" to "Unmute Microphone").
