@@ -1,0 +1,3 @@
+## 2024-03-01 - Interactive Element Nesting & Dynamic A11y States
+**Learning:** Found an `<a><button>...</button></a>` nesting for the leave button, which is invalid HTML semantics and confusing for screen readers. Also, toggle buttons for mic/camera lacked dynamic ARIA labels (they didn't update state to screen readers).
+**Action:** When adding interactivity to buttons that look like links, use JavaScript for navigation instead of wrapping in anchors. Always dynamically update `aria-label` and `title` attributes on toggle buttons (e.g., from "Mute" to "Unmute") to accurately convey their current state.
