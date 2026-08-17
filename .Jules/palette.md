@@ -1,0 +1,3 @@
+## 2026-08-17 - ARIA Labels for Vanilla HTML Interactive Elements
+**Learning:** Vanilla HTML interactive elements in this repository (like select dropdowns and icon-only buttons in stream views) frequently lack accessible names by default, leading to poor screen reader experiences.
+**Action:** Always add standard ARIA attributes (`aria-label`) to form inputs (like `select`) and icon-only interactive buttons to ensure accessibility without breaking the vanilla JS interaction or CSS styles.
